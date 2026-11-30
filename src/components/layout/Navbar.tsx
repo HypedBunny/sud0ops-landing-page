@@ -55,7 +55,7 @@ export function Navbar() {
                 </div>
                 <a
                     href={home ? "#hello" : "mailto:alex@sud0ops.com"}
-                    className="inline-flex min-h-11 shrink-0 items-center rounded-control border border-slate-600 px-5 text-sm font-medium text-brand-paper transition active:scale-[0.98] hover:border-slate-400"
+                    className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-600 px-5 text-sm font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper"
                 >
                     Say hello
                 </a>
