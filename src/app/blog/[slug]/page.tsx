@@ -73,12 +73,12 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                         {post.tags.length > 0 && (
                             <ul className="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
                                 {post.tags.map((tag) => (
-                                    <li key={tag} className="rounded-full border border-slate-600 px-2.5 py-0.5">{tag}</li>
+                                    <li key={tag} className="rounded-tag border border-slate-600 px-2.5 py-0.5">{tag}</li>
                                 ))}
                             </ul>
                         )}
                         <ViewTransition name={`post-${post.slug}`}>
-                            <h1 className="max-w-5xl font-heading text-page-title font-extrabold text-brand-paper">
+                            <h1 className="max-w-5xl font-heading text-page-title font-medium text-brand-paper">
                                 {post.title}
                             </h1>
                         </ViewTransition>
@@ -113,10 +113,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                     )
                 }
                 footer={
-                    <div className="mt-12 flex flex-wrap items-center justify-between gap-4.5 rounded-card bg-brand-black p-6 text-brand-paper">
-                        <div className="flex items-center gap-3.5">
+                    <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-card bg-brand-black p-6 text-brand-paper">
+                        <div className="flex items-center gap-4">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/alex-224.webp" alt="Alex-Jay Beukes" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] rounded-full border-2 border-brand-accent object-cover" />
+                            <img src="/alex-224.webp" alt="Alex-Jay Beukes" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] rounded-full border border-brand-accent object-cover" />
                             <p className="text-[15px] leading-normal">
                                 <strong>Alex-Jay Beukes</strong>
                                 <br />
@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                         </div>
                         <a
                             href="mailto:alex@sud0ops.com"
-                            className="inline-flex min-h-11 items-center rounded-full bg-brand-accent px-5 text-sm font-bold text-brand-black transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-11 items-center rounded-control bg-brand-accent px-5 text-sm font-medium text-brand-black transition-transform active:scale-[0.98]"
                         >
                             Say hello →
                         </a>
