@@ -83,11 +83,11 @@ export default function BlogPage() {
                                         href={`/blog/${post.slug}`}
                                         className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-12 gap-y-7 rounded-card border-2 border-brand-black bg-white p-6 shadow-hard-md transition-[translate,box-shadow] duration-200 group-hover:-translate-x-[3px] group-hover:-translate-y-[3px] group-hover:shadow-hard-lg sm:p-9"
                                     >
-                                        <div className="flex flex-col gap-4.5">
+                                        <div className="flex flex-col gap-5">
                                             <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                                                 {i === 0 && <span className="rounded-full bg-brand-black px-2.5 py-1 text-brand-accent">latest</span>}
                                                 {post.tags.map((tag) => (
-                                                    <span key={tag} className="rounded-full border border-brand-black px-2.5 py-[3px]">{tag}</span>
+                                                    <span key={tag} className="rounded-full border border-brand-black px-2.5 py-[4px]">{tag}</span>
                                                 ))}
                                             </div>
                                             <ViewTransition name={`post-${post.slug}`}>
@@ -99,7 +99,7 @@ export default function BlogPage() {
                                         </div>
                                         <div className="flex flex-col justify-between gap-6">
                                             <p className="text-[17px] leading-relaxed text-slate-700">{post.description}</p>
-                                            <span className="inline-flex items-center gap-2.5 self-start rounded-full border-2 border-brand-black px-4.5 py-2.5 text-sm font-bold transition-colors duration-200 group-hover:bg-brand-accent">
+                                            <span className="inline-flex items-center gap-2.5 self-start rounded-full border-2 border-brand-black px-5 py-2.5 text-sm font-bold transition-colors duration-200 group-hover:bg-brand-accent">
                                                 Read the post →
                                             </span>
                                         </div>

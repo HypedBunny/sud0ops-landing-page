@@ -124,9 +124,9 @@ export default function Home() {
                             loading="lazy"
                             className="block h-full w-full rounded-card border-2 border-brand-paper object-cover shadow-hard-lg shadow-slate-600"
                         />
-                        <figcaption className="absolute bottom-7 -left-2.5 rounded-full bg-brand-paper px-3.5 py-2 text-sm font-bold text-brand-black">From the bar to the cloud</figcaption>
+                        <figcaption className="absolute bottom-7 -left-2.5 rounded-full bg-brand-paper px-4 py-2 text-sm font-bold text-brand-black">From the bar to the cloud</figcaption>
                     </figure>
-                    <div className="flex max-w-[620px] flex-col gap-[22px]">
+                    <div className="flex max-w-[620px] flex-col gap-[24px]">
                         <p className="font-mono text-xs text-slate-400">04 / meet alex-jay</p>
                         <h2 className="font-heading text-[clamp(40px,4.6vw,72px)] leading-[0.95] font-extrabold tracking-[-0.05em]">
                             Not a traditional path <span className="text-brand-accent">into tech.</span>
@@ -139,7 +139,7 @@ export default function Home() {
                         </p>
                         <Link
                             href="/about-founder"
-                            className="inline-flex min-h-14 items-center gap-3.5 self-start rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-14 items-center gap-4 self-start rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
                         >
                             Read my story
                             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-black text-brand-accent">→</span>
@@ -162,7 +162,7 @@ export default function Home() {
                             <Link
                                 key={row.href}
                                 href={row.href}
-                                className="flex min-h-11 items-center justify-between border-b-2 border-brand-black py-[18px] transition-[padding,background-color,color] duration-200 hover:bg-brand-black hover:px-3.5 hover:text-brand-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
+                                className="flex min-h-11 items-center justify-between border-b-2 border-brand-black py-[20px] transition-[padding,background-color,color] duration-200 hover:bg-brand-black hover:px-4 hover:text-brand-accent focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
                             >
                                 {row.label}
                                 <span aria-hidden="true">{row.mark}</span>

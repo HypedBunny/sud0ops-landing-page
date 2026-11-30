@@ -136,7 +136,7 @@ export default function AlexPage() {
             {/* Hero */}
             <section>
                 <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(520px,100%),1fr))] items-center gap-14 px-4 pt-[72px] pb-24 sm:px-6">
-                    <div className="flex flex-col gap-6.5">
+                    <div className="flex flex-col gap-6">
                         <p className="font-mono text-xs text-slate-400">Meet Alex-Jay</p>
                         <h1 className="font-heading text-page-title font-extrabold">
                             From behind the bar to leading <span className="mark-amber my-1.5">cloud reliability.</span>
@@ -149,7 +149,7 @@ export default function AlexPage() {
                                 href={LINKEDIN_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
+                                className="inline-flex min-h-14 items-center gap-4 rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
                             >
                                 Connect on LinkedIn
                                 <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-black font-mono text-brand-accent">→</span>
@@ -158,7 +158,7 @@ export default function AlexPage() {
                                 href="mailto:alex@sud0ops.com"
                                 className="inline-flex min-h-14 items-center gap-2.5 rounded-full border border-slate-600 px-6 font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper"
                             >
-                                <span aria-hidden="true" className="text-brand-blue">@</span>alex@sud0ops.com
+                                <span aria-hidden="true" className="text-slate-400">@</span>alex@sud0ops.com
                             </a>
                         </div>
                     </div>
@@ -197,20 +197,20 @@ export default function AlexPage() {
             {/* Story */}
             <section id="story" className="border-t border-slate-800">
                 <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-14 px-4 py-24 sm:px-6 min-[900px]:py-[104px]">
-                    <div className="flex flex-col gap-4.5 min-[900px]:sticky min-[900px]:top-8">
+                    <div className="flex flex-col gap-5 min-[900px]:sticky min-[900px]:top-8">
                         <p className="font-mono text-xs text-slate-400">01 / my story</p>
                         <h2 className="font-heading text-[clamp(40px,4.6vw,68px)] leading-[0.95] font-extrabold tracking-[-0.05em]">
                             How a bartender became a <span className="text-brand-blue">cloud engineer.</span>
                         </h2>
                         <p className="max-w-[420px] text-[17px] leading-relaxed text-slate-400">And why that still shapes the work.</p>
                     </div>
-                    <div className="flex flex-col gap-[22px] text-lg leading-[1.75] text-slate-300">
+                    <div className="flex flex-col gap-[24px] text-lg leading-[1.75] text-slate-300">
                         {story.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
                         <blockquote className="mt-4 mr-2.5 rounded-card bg-brand-accent px-6 py-7 text-brand-black shadow-hard-md shadow-slate-600 sm:px-8">
                             <p className="font-heading text-[clamp(26px,2.8vw,38px)] leading-[1.1] font-extrabold tracking-[-0.035em]">
                                 Most businesses do not have an infrastructure problem. They have an operations problem.
                             </p>
-                            <p className="mt-3.5 text-base leading-relaxed">
+                            <p className="mt-4 text-base leading-relaxed">
                                 Fragile deployments, manual processes and systems held together by workarounds. That is what I fix, sized to what each team needs and can run.
                             </p>
                         </blockquote>
@@ -224,7 +224,7 @@ export default function AlexPage() {
             <section>
                 <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-[88px] sm:px-6">
                     <div className="flex flex-wrap items-end justify-between gap-6">
-                        <div className="flex flex-col gap-4.5">
+                        <div className="flex flex-col gap-5">
                             <p className="font-mono text-xs text-slate-400">03 / selected work</p>
                             <h2 className="font-heading text-[clamp(38px,4.4vw,60px)] leading-none font-extrabold tracking-[-0.04em]">
                                 Outside
@@ -241,10 +241,10 @@ export default function AlexPage() {
                                 href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex flex-col gap-3.5 rounded-card border border-brand-line bg-brand-black-light p-7 text-brand-paper transition hover:-translate-y-[3px] hover:border-brand-accent"
+                                className="flex flex-col gap-4 rounded-card border border-brand-line bg-brand-black-light p-7 text-brand-paper transition hover:-translate-y-[3px] hover:border-brand-accent"
                             >
                                 <div className="flex justify-between gap-4 font-mono text-xs text-slate-400">
-                                    <span className="text-brand-blue">{project.kind}</span>
+                                    <span>{project.kind}</span>
                                     <span>{project.url.replace("https://", "")} ↗</span>
                                 </div>
                                 <h3 className="font-heading text-[28px] font-extrabold tracking-[-0.02em]">{project.display ?? project.name}</h3>
@@ -260,7 +260,7 @@ export default function AlexPage() {
                 <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-[88px] sm:px-6">
                     <div className="flex flex-col gap-8">
                         <div className="flex flex-wrap items-end justify-between gap-6">
-                            <div className="flex flex-col gap-4.5">
+                            <div className="flex flex-col gap-5">
                                 <p className="font-mono text-xs text-slate-600">04 / credentials</p>
                                 <h2 className="font-heading text-[clamp(38px,4.4vw,60px)] leading-none font-extrabold tracking-[-0.04em]">Certifications.</h2>
                             </div>
@@ -273,7 +273,7 @@ export default function AlexPage() {
                                 All badges on Credly <span aria-hidden="true">↗</span>
                             </a>
                         </div>
-                        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3.5">
+                        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4">
                             {certifications.map((cert, i) => {
                                 const featured = i === 0;
                                 return (
@@ -282,7 +282,7 @@ export default function AlexPage() {
                                             href={CREDLY_URL}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={`hover-amber flex w-full flex-col gap-2.5 rounded-card border-2 border-brand-black p-5.5 ${featured ? "bg-brand-black text-brand-paper shadow-hard-md shadow-slate-400" : "bg-white text-brand-black"}`}
+                                            className={`hover-amber flex w-full flex-col gap-2.5 rounded-card border-2 border-brand-black p-6 ${featured ? "bg-brand-black text-brand-paper shadow-hard-md shadow-slate-400" : "bg-white text-brand-black"}`}
                                         >
                                             <span className={`hover-amber-invert self-start rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold ${featured ? "bg-brand-accent text-brand-black" : "border border-brand-black"}`}>
                                                 {cert.level}
@@ -315,7 +315,7 @@ export default function AlexPage() {
             {/* Say hello */}
             <section className="bg-brand-paper px-4 pb-[72px]">
                 <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-8 rounded-card bg-brand-accent px-6 py-16 text-brand-black sm:px-10">
-                    <div className="flex max-w-2xl flex-col gap-3.5">
+                    <div className="flex max-w-2xl flex-col gap-4">
                         <h2 className="font-heading text-[clamp(36px,4.2vw,60px)] leading-none font-extrabold tracking-[-0.045em]">Let’s talk shop.</h2>
                         <p className="text-lg leading-normal">
                             If your platform needs work, or you want to know how I got into tech without a degree, send me an email.
@@ -324,7 +324,7 @@ export default function AlexPage() {
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="mailto:alex@sud0ops.com"
-                            className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-14 items-center gap-4 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5"
                         >
                             alex@sud0ops.com
                             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-accent font-mono text-brand-black">→</span>

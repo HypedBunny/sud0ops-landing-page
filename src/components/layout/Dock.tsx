@@ -87,7 +87,7 @@ export function Dock() {
                                     href={item.href}
                                     onClick={() => setOpen(false)}
                                     aria-current={active ? "page" : undefined}
-                                    className={`flex min-h-[52px] items-center gap-3.5 rounded-input px-2.5 py-1.5 transition-colors hover:bg-brand-black-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent ${active ? "text-brand-accent" : "text-brand-paper"}`}
+                                    className={`flex min-h-[52px] items-center gap-4 rounded-input px-2.5 py-1.5 transition-colors hover:bg-brand-black-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent ${active ? "text-brand-accent" : "text-brand-paper"}`}
                                 >
                                     <svg viewBox="74 81 549 717" aria-hidden="true" className="h-auto w-4 flex-none">
                                         {ZERO_PATHS.map((d, p) => <path key={d} d={d} className={p === CLOCKWISE[i] ? "fill-brand-accent" : "fill-slate-700"} />)}

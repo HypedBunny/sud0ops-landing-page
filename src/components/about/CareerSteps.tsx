@@ -53,10 +53,10 @@ export function CareerSteps({ entries }: { entries: CareerEntry[] }) {
                             ))}
                         </div>
                     </div>
-                    <div className="flex max-w-[560px] flex-col gap-3 min-[900px]:gap-[18px]">
+                    <div className="flex max-w-[560px] flex-col gap-3 min-[900px]:gap-[20px]">
                         <span className="font-mono text-xs text-slate-600">Step 0{step + 1} of 0{entries.length} · {entry.period} · {entry.place}</span>
                         <p className="font-heading text-[clamp(30px,4vw,60px)] leading-none font-extrabold tracking-[-0.045em]">{entry.role}</p>
-                        <p className="font-mono text-[15px] text-brand-blue-text">@ {entry.company}</p>
+                        <p className="font-mono text-[15px] text-slate-600">@ {entry.company}</p>
                         <p className="text-base leading-relaxed text-slate-700 min-[900px]:text-lg">{entry.blurb}</p>
                     </div>
                 </div>

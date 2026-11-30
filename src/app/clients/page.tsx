@@ -97,7 +97,7 @@ export default function ClientsPage() {
                     </div>
 
                     <nav aria-label="Clients on this page" className="mr-2 overflow-hidden rounded-card border border-slate-700 bg-brand-black-light shadow-hard-md shadow-slate-600">
-                        <p className="border-b border-brand-line px-5 py-3.5 font-semibold text-brand-paper">{clients.length} clients</p>
+                        <p className="border-b border-brand-line px-5 py-4 font-semibold text-brand-paper">{clients.length} clients</p>
                         <ol className="flex flex-col">
                             {clients.map((client, i) => (
                                 <li key={client.id} className="border-b border-brand-line last:border-b-0">
@@ -105,7 +105,7 @@ export default function ClientsPage() {
                                         href={`#${client.id}`}
                                         className="flex min-h-12 items-baseline gap-4 px-5 py-3 transition-colors hover:bg-brand-black-lighter focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent"
                                     >
-                                        <span className="font-mono text-xs text-brand-accent">0{i + 1}</span>
+                                        <span className="font-mono text-xs text-slate-400">0{i + 1}</span>
                                         <span className="flex flex-1 flex-col gap-0.5 min-[480px]:flex-row min-[480px]:items-baseline min-[480px]:justify-between min-[480px]:gap-4">
                                             <span className="font-heading text-lg font-bold text-brand-paper">{client.display ?? client.name}</span>
                                             <span className="font-mono text-xs text-slate-400">{client.summary}</span>
@@ -137,7 +137,7 @@ export default function ClientsPage() {
                                         <span className="flex-none whitespace-nowrap">
                                             0{i + 1} / 0{clients.length}
                                         </span>
-                                        <span className="text-right text-brand-blue">{client.kind}</span>
+                                        <span className="text-right">{client.kind}</span>
                                     </div>
                                     {client.logo && (
                                         // eslint-disable-next-line @next/next/no-img-element
@@ -156,19 +156,19 @@ export default function ClientsPage() {
                                         href={client.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-auto inline-flex min-h-11 items-center gap-2.5 self-start rounded-full border-2 border-slate-600 px-4.5 text-sm font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper"
+                                        className="mt-auto inline-flex min-h-11 items-center gap-2.5 self-start rounded-full border-2 border-slate-600 px-5 text-sm font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper"
                                     >
                                         {client.url.replace("https://", "")} <span aria-hidden="true">↗</span>
                                         <span className="sr-only">(opens in a new tab)</span>
                                     </a>
                                 </div>
                                 <div className="flex flex-col gap-6 border-t border-brand-line pt-7 min-[900px]:border-t-0 min-[900px]:border-l min-[900px]:pt-0 min-[900px]:pl-12">
-                                    <div className="flex flex-col gap-3.5">
-                                        <h3 className="font-mono text-xs text-brand-accent">what I delivered</h3>
+                                    <div className="flex flex-col gap-4">
+                                        <h3 className="font-mono text-xs text-slate-400">what I delivered</h3>
                                         <ul className="flex flex-col gap-3 text-base leading-snug text-brand-paper">
                                             {client.delivered.map((item) => (
                                                 <li key={item} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2">
-                                                    <span aria-hidden="true" className="font-mono text-brand-accent">›</span>
+                                                    <span aria-hidden="true" className="font-mono text-slate-500">›</span>
                                                     {item}
                                                 </li>
                                             ))}
@@ -176,7 +176,7 @@ export default function ClientsPage() {
                                     </div>
                                     <ul aria-label="Areas" className="mt-auto flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
                                         {client.tags.map((tag) => (
-                                            <li key={tag} className="rounded-full border border-slate-600 px-2.5 py-[3px]">{tag}</li>
+                                            <li key={tag} className="rounded-full border border-slate-600 px-2.5 py-[4px]">{tag}</li>
                                         ))}
                                     </ul>
                                 </div>
@@ -189,14 +189,14 @@ export default function ClientsPage() {
             {/* Say hello */}
             <section className="bg-brand-paper px-4 pb-[72px]">
                 <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-8 rounded-card bg-brand-accent px-6 py-16 text-brand-black sm:px-10">
-                    <div className="flex max-w-2xl flex-col gap-3.5">
+                    <div className="flex max-w-2xl flex-col gap-4">
                         <h2 className="font-heading text-[clamp(36px,4.2vw,60px)] leading-none font-extrabold tracking-[-0.045em]">Have a problem like these?</h2>
                         <p className="text-lg leading-normal">Tell me where your business loses time and I’ll tell you what I would fix first.</p>
                     </div>
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="mailto:alex@sud0ops.com"
-                            className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-14 items-center gap-4 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5"
                         >
                             alex@sud0ops.com
                             <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-accent font-mono text-brand-black">→</span>

@@ -70,7 +70,7 @@ export default function ContactPage() {
     return (
         <section>
             <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-14 px-4 pt-[72px] pb-24 sm:px-6">
-                <div className="flex flex-col gap-6.5 min-[900px]:sticky min-[900px]:top-8">
+                <div className="flex flex-col gap-6 min-[900px]:sticky min-[900px]:top-8">
                     <p className="font-mono text-xs text-slate-400">Say hello</p>
                     <h1 className="font-heading text-page-title font-extrabold">
                         Tell me what’s <span className="mark-amber my-1.5">slowing you down.</span>
@@ -99,7 +99,7 @@ export default function ContactPage() {
                     <div aria-live="polite">
                         {status === "success" ? (
                             <div className="flex flex-col items-start gap-4 py-8">
-                                <p className="font-mono text-xs font-bold text-brand-blue-text">sent ✓</p>
+                                <p className="font-mono text-xs font-bold text-slate-600">sent ✓</p>
                                 <h2 className="font-heading text-[clamp(32px,3.4vw,44px)] leading-none font-extrabold tracking-[-0.04em]">Message sent.</h2>
                                 <p className="max-w-sm text-[17px] leading-relaxed text-slate-700">Thanks for getting in touch. I’ll reply to your email within 24 hours.</p>
                                 <button
@@ -151,7 +151,7 @@ export default function ContactPage() {
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="inline-flex min-h-14 cursor-pointer items-center justify-between gap-3.5 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
+                                    className="inline-flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
                                 >
                                     {status === "loading" ? "Sending…" : "Send enquiry"}
                                     <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-accent font-mono text-brand-black">→</span>

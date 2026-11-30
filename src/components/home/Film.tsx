@@ -165,7 +165,7 @@ export function Film() {
                     </svg>
                 </div>
 
-                <div ref={copy} className="film-copy flex flex-col gap-4 min-[900px]:gap-[22px]">
+                <div ref={copy} className="film-copy flex flex-col gap-4 min-[900px]:gap-[24px]">
                     <p className="hidden font-mono text-xs text-slate-400 min-[900px]:block">Alex-Jay Beukes · DevOps &amp; platform engineer, Cape Town</p>
                     <h1 className="flex flex-col gap-3 font-heading">
                         <span className="text-[clamp(20px,2.2vw,32px)] font-bold tracking-[-0.03em] text-slate-400">
@@ -181,7 +181,7 @@ export function Film() {
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="#hello"
-                            className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-14 items-center gap-4 rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
                         >
                             Tell me what’s slowing you down
                             <span aria-hidden="true" className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-black font-mono text-brand-accent">→</span>

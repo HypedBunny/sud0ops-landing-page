@@ -113,8 +113,8 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                     )
                 }
                 footer={
-                    <div className="mt-12 flex flex-wrap items-center justify-between gap-4.5 rounded-card bg-brand-black p-6 text-brand-paper">
-                        <div className="flex items-center gap-3.5">
+                    <div className="mt-12 flex flex-wrap items-center justify-between gap-5 rounded-card bg-brand-black p-6 text-brand-paper">
+                        <div className="flex items-center gap-4">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src="/alex-224.webp" alt="Alex-Jay Beukes" width={52} height={52} loading="lazy" className="h-[52px] w-[52px] rounded-full border-2 border-brand-accent object-cover" />
                             <p className="text-[15px] leading-normal">

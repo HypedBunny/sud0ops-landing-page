@@ -32,6 +32,10 @@
   --color-background: var(--color-brand-black);
   --color-foreground: var(--color-brand-paper);
 
+  /* One easing curve for every transition and entrance (ease-brand, and Tailwind's default). */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: var(--ease-brand);
+
   /* Two title sizes: text-display for the home hero (it also shrinks on short screens, so the hero's
      buttons stay above the fold) and text-page-title for every other page. */
   --text-display: clamp(52px, min(7.4vw, 10vh), 124px);
@@ -131,7 +135,7 @@ body {
    still waits, then simply appears. */
 .scroll-cue {
   bottom: 24px;
-  animation: scroll-cue-in 0.5s ease-out 3s both;
+  animation: scroll-cue-in 0.5s var(--ease-brand) 3s both;
 }
 @keyframes scroll-cue-in {
   from {
@@ -423,7 +427,7 @@ body {
 
 /* Hard-shadow hover: the card lifts up and left onto a solid navy shadow and turns amber. */
 .hover-amber {
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.18s var(--ease-brand), box-shadow 0.18s var(--ease-brand), background-color 0.18s var(--ease-brand), color 0.18s var(--ease-brand), border-color 0.18s var(--ease-brand);
 }
 .hover-amber:focus-visible {
   transform: translate(-3px, -3px);
@@ -518,14 +522,14 @@ body {
 .dock-piece {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.35s var(--ease-brand);
 }
 .dock-button.is-open .dock-piece:nth-child(1) { transform: translate(-60px, -60px); }
 .dock-button.is-open .dock-piece:nth-child(2) { transform: translate(60px, -60px); }
 .dock-button.is-open .dock-piece:nth-child(3) { transform: translate(-60px, 60px); }
 .dock-button.is-open .dock-piece:nth-child(4) { transform: translate(60px, 60px); }
 .dock-menu {
-  animation: dock-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: dock-in 0.25s var(--ease-brand);
 }
 @keyframes dock-in {
   from {
@@ -754,7 +758,7 @@ body {
 /* Blog cards morph into their post page (<ViewTransition> in src/app/blog). */
 ::view-transition-group(*) {
   animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-brand);
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),

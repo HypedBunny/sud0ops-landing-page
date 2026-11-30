@@ -95,8 +95,8 @@ export function LeakSteps() {
                                 <li key={item.title} className="flex flex-col gap-3">
                                     <span className="font-mono text-xs text-slate-600">0{i + 1} / 04</span>
                                     <h3 className="font-heading text-2xl font-extrabold tracking-[-0.03em]">{item.title}</h3>
-                                    <p className="text-base leading-relaxed text-slate-600"><span className="font-mono text-xs text-brand-accent-text">Before: </span>{item.before}</p>
-                                    <p className="text-base leading-relaxed font-semibold"><span className="font-mono text-xs text-brand-blue-text">After: </span>{item.after}</p>
+                                    <p className="text-base leading-relaxed text-slate-600"><span className="font-mono text-xs text-slate-600">Before: </span>{item.before}</p>
+                                    <p className="text-base leading-relaxed font-semibold"><span className="font-mono text-xs text-slate-600">After: </span>{item.after}</p>
                                 </li>
                             ))}
                         </ol>
@@ -128,7 +128,7 @@ export function LeakSteps() {
                             <circle cx={ZERO_DOT.cx} cy={ZERO_DOT.cy} r={ZERO_DOT.r} clipPath="url(#leak-fill-dot)" className="fill-brand-accent-ink" />
                         </svg>
                     </div>
-                    <div className="flex flex-col gap-5 min-[900px]:gap-[26px]">
+                    <div className="flex flex-col gap-5 min-[900px]:gap-[28px]">
                         <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-slate-600">
                             <span>01 / the leaks</span>
                             <span>
@@ -143,13 +143,13 @@ export function LeakSteps() {
                             ))}
                         </div>
                         <p className="font-heading text-[38px] leading-[0.95] font-extrabold tracking-[-0.05em] min-[900px]:text-[clamp(44px,5.4vw,88px)]">{leak.title}</p>
-                        <div className="flex flex-col gap-3.5">
+                        <div className="flex flex-col gap-4">
                             <p className={`grid grid-cols-[70px_minmax(0,1fr)] gap-3 text-[15px] leading-normal transition-colors duration-500 min-[900px]:text-lg ${view.after ? "text-slate-500" : "text-brand-black"}`}>
-                                <span className="pt-1 font-mono text-xs text-brand-accent-text">− before</span>
+                                <span className="pt-1 font-mono text-xs text-slate-600">− before</span>
                                 <span className={view.after ? "line-through decoration-brand-accent-ink decoration-2" : ""}>{leak.before}</span>
                             </p>
                             <p className="grid grid-cols-[70px_minmax(0,1fr)] gap-3 text-base leading-normal font-semibold min-[900px]:text-xl">
-                                <span className="pt-1.5 font-mono text-xs text-brand-blue-text">+ after</span>
+                                <span className="pt-1.5 font-mono text-xs text-slate-600">+ after</span>
                                 <span className="grid">
                                     <span ref={readout} className={`col-start-1 row-start-1 pt-1.5 font-mono text-xs font-normal text-slate-600 transition-opacity duration-300 ${view.after ? "opacity-0" : "opacity-100"}`}>
                                         fixing… 0%
