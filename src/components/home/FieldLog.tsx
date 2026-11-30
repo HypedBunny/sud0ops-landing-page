@@ -40,10 +40,10 @@ export function FieldLog({ entries, latest }: { entries: LogEntry[]; latest?: La
             <div ref={panel} className="log-panel">
                 <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 sm:px-6">
                     <p className="font-mono text-xs text-slate-600">03 / field log</p>
-                    <h2 className="font-heading text-[clamp(30px,3.4vw,48px)] leading-[1.05] font-medium tracking-[-0.025em]">
+                    <h2 className="font-heading text-[clamp(40px,4.6vw,72px)] leading-[0.95] font-extrabold tracking-[-0.05em]">
                         Where the method
                         <br />
-                        <span className="text-slate-500">gets tested</span>
+                        <span className="text-brand-blue-ink">gets tested.</span>
                     </h2>
                 </div>
                 <div className="relative">
@@ -54,16 +54,16 @@ export function FieldLog({ entries, latest }: { entries: LogEntry[]; latest?: La
                         {entries.map((entry) => {
                             const body = (
                                 <>
-                                    <span aria-hidden="true" className="log-dot absolute -top-[49px] left-[30px] h-4 w-4 rounded-full border-[3px] border-white/10 bg-brand-accent-ink" />
-                                    <span className="font-mono text-xs text-slate-600">{entry.tag}</span>
-                                    <h3 className="font-heading text-[28px] leading-[1.05] font-medium tracking-[-0.01em]">{entry.title}</h3>
+                                    <span aria-hidden="true" className="log-dot absolute -top-[49px] left-[30px] h-4 w-4 rounded-full border-[3px] border-brand-paper bg-brand-accent-ink" />
+                                    <span className="font-mono text-xs text-brand-blue-text">{entry.tag}</span>
+                                    <h3 className="font-heading text-[34px] leading-[1.05] font-extrabold tracking-[-0.03em]">{entry.title}</h3>
                                     <p className="text-base leading-relaxed text-slate-700">{entry.body}</p>
                                     <span className="mt-auto font-mono text-xs text-slate-600">{entry.foot}</span>
                                 </>
                             );
-                            const look = `${card} border border-brand-black/12 bg-white text-brand-black shadow-soft`;
+                            const look = `${card} border-2 border-brand-black bg-white text-brand-black`;
                             return entry.href ? (
-                                <a key={entry.title} href={entry.href} target="_blank" rel="noopener noreferrer" className={`${look} transition-colors hover:border-brand-black/30`}>
+                                <a key={entry.title} href={entry.href} target="_blank" rel="noopener noreferrer" className={`${look} transition-[translate,box-shadow] duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-hard-md`}>
                                     {body}
                                 </a>
                             ) : (
@@ -71,12 +71,12 @@ export function FieldLog({ entries, latest }: { entries: LogEntry[]; latest?: La
                             );
                         })}
                         {latest && (
-                            <Link href={latest.href} className={`${card} bg-brand-black text-brand-paper transition-colors hover:bg-brand-black-lighter`}>
-                                <span aria-hidden="true" className="log-dot absolute -top-[49px] left-[30px] h-4 w-4 rounded-full border-[3px] border-white/10 bg-brand-accent" />
-                                <span className="font-mono text-xs text-slate-400">latest writing · {latest.date}</span>
-                                <h3 className="font-heading text-[28px] leading-[1.05] font-medium tracking-[-0.01em]">{latest.title}</h3>
+                            <Link href={latest.href} className={`${card} bg-brand-black text-brand-paper transition-[translate,box-shadow] duration-200 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-hard-md hover:shadow-slate-400`}>
+                                <span aria-hidden="true" className="log-dot absolute -top-[49px] left-[30px] h-4 w-4 rounded-full border-[3px] border-brand-paper bg-brand-accent" />
+                                <span className="font-mono text-xs text-brand-accent">latest writing · {latest.date}</span>
+                                <h3 className="font-heading text-[34px] leading-[1.05] font-extrabold tracking-[-0.03em]">{latest.title}</h3>
                                 <p className="text-base leading-relaxed text-slate-300">{latest.summary}</p>
-                                <span className="mt-auto font-mono text-xs text-slate-300">read the post →</span>
+                                <span className="mt-auto font-mono text-xs text-brand-blue">read the post →</span>
                             </Link>
                         )}
                     </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Cursor } from "@/components/ui/Cursor";
 
 const packageOptions = [
     "Workflow automation",
@@ -25,8 +24,8 @@ const empty = { name: "", email: "", company: "", packageInterest: "", message: 
 type Field = keyof typeof empty;
 
 const input =
-    "w-full rounded-input border border-brand-black/25 bg-white px-4 py-3 text-[15px] text-brand-black placeholder:text-slate-500 outline-none transition-colors focus-visible:border-brand-black focus-visible:ring-2 focus-visible:ring-brand-black/15";
-const label = "flex items-baseline gap-2 font-mono text-xs font-medium";
+    "w-full rounded-input border-2 border-brand-black bg-white px-4 py-3 text-[15px] text-brand-black placeholder:text-slate-500 outline-none transition-shadow focus-visible:shadow-hard-sm focus-visible:shadow-brand-blue-ink";
+const label = "flex items-baseline gap-2 font-mono text-xs font-bold";
 const optional = <span className="font-normal text-slate-600">optional</span>;
 
 // The enquiry form. It stays live but unlinked (and out of search, see layout.tsx): enquiries mostly
@@ -71,16 +70,16 @@ export default function ContactPage() {
     return (
         <section>
             <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-14 px-4 pt-[72px] pb-24 sm:px-6">
-                <div className="flex flex-col gap-6 min-[900px]:sticky min-[900px]:top-8">
+                <div className="flex flex-col gap-6.5 min-[900px]:sticky min-[900px]:top-8">
                     <p className="font-mono text-xs text-slate-400">Say hello</p>
-                    <h1 className="font-heading text-page-title font-medium">
-                        Tell me what’s slowing you down<Cursor />
+                    <h1 className="font-heading text-page-title font-extrabold">
+                        Tell me what’s <span className="mark-amber my-1.5">slowing you down.</span>
                     </h1>
                     <p className="max-w-lg text-lg leading-relaxed text-slate-300">
                         A few lines about what is broken, or what eats your team’s time, is enough. I reply within 24 hours with what I would fix first.
                     </p>
                     <div className="w-full max-w-md overflow-hidden rounded-card border border-slate-700 bg-brand-black-light text-sm">
-                        <p className="border-b border-brand-line px-4 py-3 font-medium text-brand-paper">At a glance</p>
+                        <p className="border-b border-brand-line px-4 py-3 font-semibold text-brand-paper">At a glance</p>
                         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 p-4 leading-snug">
                             {facts.map((fact) => (
                                 <div key={fact.key} className="contents">
@@ -92,21 +91,21 @@ export default function ContactPage() {
                     </div>
                     <p className="text-[15px] text-slate-400">
                         Prefer email?{" "}
-                        <a href="mailto:alex@sud0ops.com" className="font-mono text-brand-paper underline decoration-slate-500 underline-offset-4 transition-colors hover:decoration-brand-paper">alex@sud0ops.com</a>
+                        <a href="mailto:alex@sud0ops.com" className="font-mono text-brand-blue transition-colors hover:text-brand-blue-hover">alex@sud0ops.com</a>
                     </p>
                 </div>
 
-                <div className="mr-2.5 rounded-card border border-white/10 bg-brand-paper p-6 text-brand-black sm:p-8">
+                <div className="mr-2.5 rounded-card border-2 border-brand-paper bg-brand-paper p-6 text-brand-black shadow-hard-lg shadow-slate-600 sm:p-8">
                     <div aria-live="polite">
                         {status === "success" ? (
                             <div className="flex flex-col items-start gap-4 py-8">
-                                <p className="font-mono text-xs font-medium text-slate-600">sent ✓</p>
-                                <h2 className="font-heading text-[clamp(26px,2.8vw,36px)] leading-none font-medium tracking-[-0.025em]">Message sent</h2>
+                                <p className="font-mono text-xs font-bold text-brand-blue-text">sent ✓</p>
+                                <h2 className="font-heading text-[clamp(32px,3.4vw,44px)] leading-none font-extrabold tracking-[-0.04em]">Message sent.</h2>
                                 <p className="max-w-sm text-[17px] leading-relaxed text-slate-700">Thanks for getting in touch. I’ll reply to your email within 24 hours.</p>
                                 <button
                                     type="button"
                                     onClick={() => setStatus("idle")}
-                                    className="mt-2 inline-flex min-h-12 cursor-pointer items-center rounded-control border border-brand-black/12 px-5 text-sm font-medium transition-transform active:scale-[0.98]"
+                                    className="mt-2 inline-flex min-h-12 cursor-pointer items-center rounded-full border-2 border-brand-black px-5 text-sm font-bold transition-transform hover:-translate-y-0.5"
                                 >
                                     Send another
                                 </button>
@@ -144,7 +143,7 @@ export default function ContactPage() {
                                 </div>
 
                                 {status === "error" && (
-                                    <p role="alert" className="rounded-input border border-red-700 bg-red-50 px-4 py-3 text-[15px] text-red-800">
+                                    <p role="alert" className="rounded-input border-2 border-red-700 bg-red-50 px-4 py-3 text-[15px] text-red-800">
                                         {errorMsg} You can also email alex@sud0ops.com.
                                     </p>
                                 )}
@@ -152,10 +151,10 @@ export default function ContactPage() {
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="inline-flex min-h-12 cursor-pointer items-center justify-between gap-2.5 rounded-control bg-brand-black px-5 font-medium text-brand-paper transition-transform active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
+                                    className="inline-flex min-h-14 cursor-pointer items-center justify-between gap-3.5 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
                                 >
                                     {status === "loading" ? "Sending…" : "Send enquiry"}
-                                    <span aria-hidden="true">→</span>
+                                    <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-accent font-mono text-brand-black">→</span>
                                 </button>
                                 <p className="font-mono text-xs text-slate-600">
                                     <span aria-hidden="true" className="text-brand-accent-text">*</span> required · I reply within 24 hours.

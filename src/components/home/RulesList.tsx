@@ -34,8 +34,8 @@ export function RulesList({ rules }: { rules: Rule[] }) {
                     ref={(el) => { items.current[i] = el; }}
                     className="grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3 border-t border-slate-800 py-9 min-[900px]:grid-cols-[80px_minmax(0,1fr)_minmax(0,420px)] min-[900px]:gap-x-10"
                 >
-                    <span className="font-mono text-sm text-slate-500">0{i + 1}</span>
-                    <h3 className="font-heading text-[clamp(24px,2.6vw,36px)] leading-none font-medium tracking-[-0.025em]">{rule.title}</h3>
+                    <span className="font-mono text-sm text-brand-accent">0{i + 1}</span>
+                    <h3 className="font-heading text-[clamp(30px,3.6vw,56px)] leading-none font-extrabold tracking-[-0.04em]">{rule.title}</h3>
                     <p className="col-start-2 text-base leading-relaxed text-slate-300 min-[900px]:col-start-3">{rule.body}</p>
                 </li>
             ))}

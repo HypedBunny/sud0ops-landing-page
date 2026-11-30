@@ -76,7 +76,7 @@ export function Dock() {
                     <nav
                         id="dock-menu"
                         aria-label="Site"
-                        className="dock-menu flex w-[min(300px,calc(100vw-32px))] flex-col gap-0.5 rounded-card border border-slate-700 bg-brand-black p-2"
+                        className="dock-menu flex w-[min(300px,calc(100vw-32px))] flex-col gap-0.5 rounded-card border border-slate-700 bg-brand-black p-2 shadow-hard-md shadow-slate-600"
                     >
                         <span className="px-2.5 pt-1 pb-2 text-[11px] text-slate-500">Go to</span>
                         {items.map((item, i) => {
@@ -87,13 +87,13 @@ export function Dock() {
                                     href={item.href}
                                     onClick={() => setOpen(false)}
                                     aria-current={active ? "page" : undefined}
-                                    className={`flex min-h-[52px] items-center gap-4 rounded-input px-2.5 py-1.5 transition-colors hover:bg-brand-black-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent ${active ? "text-brand-accent" : "text-brand-paper"}`}
+                                    className={`flex min-h-[52px] items-center gap-3.5 rounded-input px-2.5 py-1.5 transition-colors hover:bg-brand-black-light focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent ${active ? "text-brand-accent" : "text-brand-paper"}`}
                                 >
                                     <svg viewBox="74 81 549 717" aria-hidden="true" className="h-auto w-4 flex-none">
                                         {ZERO_PATHS.map((d, p) => <path key={d} d={d} className={p === CLOCKWISE[i] ? "fill-brand-accent" : "fill-slate-700"} />)}
                                     </svg>
                                     <span className="flex flex-1 flex-col gap-0.5">
-                                        <span className="font-heading text-base font-medium">{item.label}</span>
+                                        <span className="font-heading text-base font-bold">{item.label}</span>
                                         <span className="text-xs text-slate-500">{item.hint}</span>
                                     </span>
                                     {active && <span className="text-[11px] text-brand-accent">You’re here</span>}
@@ -109,7 +109,7 @@ export function Dock() {
                     aria-expanded={open}
                     aria-controls="dock-menu"
                     aria-label={open ? "Close site menu" : "Open site menu"}
-                    className={`dock-button grid h-[60px] w-[60px] cursor-pointer place-items-center rounded-full border bg-brand-black shadow-[0_0_0_4px_rgb(15_23_42/0.18)] transition-[border-color,transform] active:scale-[0.98] hover:border-brand-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-accent ${open ? "is-open border-brand-accent" : "border-slate-700"}`}
+                    className={`dock-button grid h-[60px] w-[60px] cursor-pointer place-items-center rounded-full border-2 bg-brand-black shadow-[0_0_0_4px_rgb(15_23_42/0.18)] transition-[border-color,transform] hover:-translate-y-0.5 hover:border-brand-accent focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-accent ${open ? "is-open border-brand-accent" : "border-slate-700"}`}
                 >
                     <svg viewBox="49 63 600 760" aria-hidden="true" className="h-auto w-[26px] overflow-visible">
                         {ZERO_PATHS.map((d) => <path key={d} d={d} className="dock-piece fill-brand-blue" />)}

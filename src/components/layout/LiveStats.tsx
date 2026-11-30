@@ -71,7 +71,7 @@ export function LiveStats() {
                 </li>
             ))}
             <li className="whitespace-nowrap">
-                Your time {value("you", copy)} · Cape Town {value("capeTown", copy)}
+                Your time {value("you", copy)} · Cape Town {value("capeTown", copy, "text-brand-accent")}
             </li>
         </>
     );

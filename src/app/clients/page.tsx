@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Cursor } from "@/components/ui/Cursor";
 import { HelperHub } from "@/components/ui/HelperHub";
 
 /* -------------------------------------------------------------------------- */
@@ -89,16 +88,16 @@ export default function ClientsPage() {
                 <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(480px,100%),1fr))] items-end gap-12 px-4 pt-[72px] pb-[88px] sm:px-6">
                     <div className="flex flex-col gap-6">
                         <p className="font-mono text-xs text-slate-400">Clients</p>
-                        <h1 className="font-heading text-page-title font-medium">
+                        <h1 className="font-heading text-page-title font-extrabold">
                             Businesses{" "}
                             <br />
-                            I’ve built for<Cursor />
+                            I’ve <span className="mark-amber">built for.</span>
                         </h1>
                         <p className="max-w-lg text-lg leading-relaxed text-slate-300">What I built for each one, and why.</p>
                     </div>
 
-                    <nav aria-label="Clients on this page" className="mr-2 overflow-hidden rounded-card border border-slate-700 bg-brand-black-light">
-                        <p className="border-b border-brand-line px-5 py-4 font-medium text-brand-paper">{clients.length} clients</p>
+                    <nav aria-label="Clients on this page" className="mr-2 overflow-hidden rounded-card border border-slate-700 bg-brand-black-light shadow-hard-md shadow-slate-600">
+                        <p className="border-b border-brand-line px-5 py-3.5 font-semibold text-brand-paper">{clients.length} clients</p>
                         <ol className="flex flex-col">
                             {clients.map((client, i) => (
                                 <li key={client.id} className="border-b border-brand-line last:border-b-0">
@@ -106,9 +105,9 @@ export default function ClientsPage() {
                                         href={`#${client.id}`}
                                         className="flex min-h-12 items-baseline gap-4 px-5 py-3 transition-colors hover:bg-brand-black-lighter focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent"
                                     >
-                                        <span className="font-mono text-xs text-slate-400">0{i + 1}</span>
+                                        <span className="font-mono text-xs text-brand-accent">0{i + 1}</span>
                                         <span className="flex flex-1 flex-col gap-0.5 min-[480px]:flex-row min-[480px]:items-baseline min-[480px]:justify-between min-[480px]:gap-4">
-                                            <span className="font-heading text-lg font-medium text-brand-paper">{client.display ?? client.name}</span>
+                                            <span className="font-heading text-lg font-bold text-brand-paper">{client.display ?? client.name}</span>
                                             <span className="font-mono text-xs text-slate-400">{client.summary}</span>
                                         </span>
                                     </a>
@@ -131,14 +130,14 @@ export default function ClientsPage() {
                             <li
                                 key={client.id}
                                 id={client.id}
-                                className="grid scroll-mt-6 grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-12 gap-y-8 rounded-card border border-brand-black/12 bg-brand-black p-6 text-brand-paper sm:p-9"
+                                className="grid scroll-mt-6 grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-12 gap-y-8 rounded-card border-2 border-brand-black bg-brand-black p-6 text-brand-paper shadow-hard-md shadow-slate-400 sm:p-9"
                             >
                                 <div className="flex flex-col gap-5">
                                     <div className="flex justify-between gap-4 font-mono text-xs text-slate-400">
                                         <span className="flex-none whitespace-nowrap">
                                             0{i + 1} / 0{clients.length}
                                         </span>
-                                        <span className="text-right">{client.kind}</span>
+                                        <span className="text-right text-brand-blue">{client.kind}</span>
                                     </div>
                                     {client.logo && (
                                         // eslint-disable-next-line @next/next/no-img-element
@@ -151,25 +150,25 @@ export default function ClientsPage() {
                                             className={`${client.logo.className} w-auto self-start object-contain`}
                                         />
                                     )}
-                                    <h2 className="font-heading text-[clamp(28px,3vw,40px)] leading-[1.02] font-medium tracking-[-0.025em]">{client.display ?? client.name}</h2>
+                                    <h2 className="font-heading text-[clamp(34px,3.8vw,52px)] leading-[1.02] font-extrabold tracking-[-0.04em]">{client.display ?? client.name}</h2>
                                     <p className="text-[17px] leading-relaxed text-slate-300">{client.description}</p>
                                     <a
                                         href={client.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="mt-auto inline-flex min-h-11 items-center gap-2.5 self-start rounded-control border border-slate-600 px-5 text-sm font-medium text-brand-paper transition active:scale-[0.98] hover:border-slate-400"
+                                        className="mt-auto inline-flex min-h-11 items-center gap-2.5 self-start rounded-full border-2 border-slate-600 px-4.5 text-sm font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper"
                                     >
                                         {client.url.replace("https://", "")} <span aria-hidden="true">↗</span>
                                         <span className="sr-only">(opens in a new tab)</span>
                                     </a>
                                 </div>
                                 <div className="flex flex-col gap-6 border-t border-brand-line pt-7 min-[900px]:border-t-0 min-[900px]:border-l min-[900px]:pt-0 min-[900px]:pl-12">
-                                    <div className="flex flex-col gap-4">
-                                        <h3 className="font-mono text-xs text-slate-400">what I delivered</h3>
+                                    <div className="flex flex-col gap-3.5">
+                                        <h3 className="font-mono text-xs text-brand-accent">what I delivered</h3>
                                         <ul className="flex flex-col gap-3 text-base leading-snug text-brand-paper">
                                             {client.delivered.map((item) => (
                                                 <li key={item} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2">
-                                                    <span aria-hidden="true" className="font-mono text-slate-500">›</span>
+                                                    <span aria-hidden="true" className="font-mono text-brand-accent">›</span>
                                                     {item}
                                                 </li>
                                             ))}
@@ -177,7 +176,7 @@ export default function ClientsPage() {
                                     </div>
                                     <ul aria-label="Areas" className="mt-auto flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
                                         {client.tags.map((tag) => (
-                                            <li key={tag} className="rounded-tag border border-slate-600 px-2.5 py-[4px]">{tag}</li>
+                                            <li key={tag} className="rounded-full border border-slate-600 px-2.5 py-[3px]">{tag}</li>
                                         ))}
                                     </ul>
                                 </div>
@@ -189,22 +188,22 @@ export default function ClientsPage() {
 
             {/* Say hello */}
             <section className="bg-brand-paper px-4 pb-[72px]">
-                <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-8 rounded-card border border-brand-black/12 bg-white px-6 py-16 text-brand-black shadow-soft sm:px-10">
-                    <div className="flex max-w-2xl flex-col gap-4">
-                        <h2 className="font-heading text-[clamp(30px,3.4vw,48px)] leading-none font-medium tracking-[-0.025em]">Have a problem like these?</h2>
+                <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-8 rounded-card bg-brand-accent px-6 py-16 text-brand-black sm:px-10">
+                    <div className="flex max-w-2xl flex-col gap-3.5">
+                        <h2 className="font-heading text-[clamp(36px,4.2vw,60px)] leading-none font-extrabold tracking-[-0.045em]">Have a problem like these?</h2>
                         <p className="text-lg leading-normal">Tell me where your business loses time and I’ll tell you what I would fix first.</p>
                     </div>
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="mailto:alex@sud0ops.com"
-                            className="inline-flex min-h-12 items-center gap-2.5 rounded-control bg-brand-black px-5 font-medium text-brand-paper transition-transform active:scale-[0.98]"
+                            className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-black py-2 pr-2 pl-6 font-bold text-brand-paper transition-transform hover:-translate-y-0.5"
                         >
                             alex@sud0ops.com
-                            <span aria-hidden="true">→</span>
+                            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-brand-accent font-mono text-brand-black">→</span>
                         </a>
                         <Link
                             href="/about-founder"
-                            className="inline-flex min-h-12 items-center rounded-control border border-brand-black/12 px-6 font-medium transition-transform active:scale-[0.98]"
+                            className="inline-flex min-h-14 items-center rounded-full border-2 border-brand-black px-6 font-bold transition-transform hover:-translate-y-0.5"
                         >
                             Meet Alex-Jay →
                         </Link>
