@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Cursor } from "@/components/ui/Cursor";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { ZERO_DOT, ZERO_PATHS } from "@/components/ui/logo-glyphs";
 import { STILL_PIN, easeInOut, easeOut, pinProgress, placePiece, seg, useMedia, useScrollFrame } from "@/lib/motion";
@@ -165,14 +166,14 @@ export function Film() {
                     </svg>
                 </div>
 
-                <div ref={copy} className="film-copy flex flex-col gap-4 min-[900px]:gap-[22px]">
+                <div ref={copy} className="film-copy flex flex-col gap-4 min-[900px]:gap-[24px]">
                     <p className="hidden font-mono text-xs text-slate-400 min-[900px]:block">Alex-Jay Beukes · DevOps &amp; platform engineer, Cape Town</p>
                     <h1 className="flex flex-col gap-3 font-heading">
-                        <span className="text-[clamp(20px,2.2vw,32px)] font-bold tracking-[-0.03em] text-slate-400">
-                            It’s rarely a <span className="line-through decoration-brand-accent decoration-4">technology</span> problem.
+                        <span className="text-[clamp(20px,2.2vw,32px)] font-medium tracking-[-0.01em] text-slate-400">
+                            It’s rarely a <span className="line-through decoration-brand-accent decoration-4">technology</span> problem
                         </span>
-                        <span className="pb-[0.1em] text-[clamp(40px,11vw,64px)] leading-[0.92] font-extrabold tracking-[-0.055em] text-brand-paper min-[900px]:text-display">
-                            It’s an <span className="mark-amber my-[0.06em]">operations</span> problem.
+                        <span className="text-[clamp(36px,9.6vw,44px)] leading-[1.05] font-medium tracking-[-0.025em] text-brand-paper min-[900px]:text-display">
+                            It’s an operations problem<Cursor />
                         </span>
                     </h1>
                     <p className="max-w-[560px] text-[15px] leading-relaxed text-slate-300 min-[900px]:text-lg">
@@ -181,24 +182,18 @@ export function Film() {
                     <div className="flex flex-wrap gap-3">
                         <a
                             href="#hello"
-                            className="inline-flex min-h-14 items-center gap-3.5 rounded-full bg-brand-accent py-2 pr-2 pl-6 font-bold text-brand-black transition-transform hover:-translate-y-0.5"
+                            className="inline-flex min-h-12 items-center gap-2.5 rounded-control bg-brand-accent px-5 font-medium text-brand-black transition-[background-color,scale] hover:bg-brand-accent-hover active:scale-[0.98]"
                         >
                             Tell me what’s slowing you down
-                            <span aria-hidden="true" className="grid h-10 w-10 flex-none place-items-center rounded-full bg-brand-black font-mono text-brand-accent">→</span>
+                            <span aria-hidden="true">→</span>
                         </a>
                         <a
                             href="#log"
-                            className="hidden min-h-14 items-center rounded-full border border-slate-600 px-6 font-bold text-brand-paper transition hover:-translate-y-0.5 hover:border-brand-paper min-[900px]:inline-flex"
+                            className="hidden min-h-12 items-center rounded-control border border-white/10 bg-brand-black-lighter px-5 font-medium text-brand-paper transition-colors hover:bg-slate-700 active:scale-[0.98] min-[900px]:inline-flex"
                         >
                             See the work
                         </a>
                     </div>
-                    <dl className="film-proof flex max-w-[440px] flex-wrap gap-x-8 gap-y-2.5 border-t border-brand-line pt-4 text-sm">
-                        <div className="flex flex-col gap-1">
-                            <dt className="font-mono text-[11px] text-slate-400">certified</dt>
-                            <dd className="font-semibold text-slate-300">AWS Solutions Architect, Professional</dd>
-                        </div>
-                    </dl>
                 </div>
 
 
@@ -207,12 +202,12 @@ export function Film() {
                         {ZERO_PATHS.map((d, i) => <path key={d} ref={(el) => { flyPieces.current[i] = el; }} d={d} className="fill-brand-black" />)}
                         <circle ref={flyDot} className="fill-brand-black" cx={ZERO_DOT.cx} cy={ZERO_DOT.cy} r={ZERO_DOT.r} />
                     </svg>
-                    <h2 ref={inside} className="film-inside font-heading font-extrabold tracking-[-0.055em]">You’re inside the loop.</h2>
+                    <h2 ref={inside} className="film-inside font-heading font-medium tracking-[-0.025em]">You’re inside the loop</h2>
                     <div className="film-quads">
                         {stages.map((stage, i) => (
                             <div key={stage.name} ref={(el) => { quads.current[i] = el; }} className={`film-quad ${stage.corner}`}>
-                                <span className="font-mono text-xs font-bold">0{i + 1} / 04</span>
-                                <h3 className="font-heading text-[clamp(34px,4.4vw,68px)] leading-[0.92] font-extrabold tracking-[-0.05em]">{stage.name}</h3>
+                                <span className="font-mono text-xs font-medium">0{i + 1} / 04</span>
+                                <h3 className="font-heading text-[clamp(26px,3.2vw,44px)] leading-[1.05] font-medium tracking-[-0.025em]">{stage.name}</h3>
                                 <p className="film-quad-detail font-mono text-xs">{stage.lead}</p>
                                 <ul className="film-quad-detail mt-1 font-mono text-xs leading-[1.75]">
                                     {stage.points.map((point) => <li key={point}>› {point}</li>)}
@@ -220,7 +215,7 @@ export function Film() {
                             </div>
                         ))}
                     </div>
-                    <p ref={you} aria-hidden="true" className="film-you font-mono text-xs font-bold text-brand-accent">you</p>
+                    <p ref={you} aria-hidden="true" className="film-you font-mono text-xs font-medium text-brand-accent">you</p>
                 </div>
             </div>
         </section>

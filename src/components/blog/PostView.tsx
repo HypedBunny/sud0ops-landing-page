@@ -62,14 +62,14 @@ export function PostView({ markdown, header, byline, contents, footer, children 
                     <div className="flex flex-wrap items-center justify-between gap-5 border-t border-brand-line pt-3">
                         {byline}
                         <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                            <div role="group" aria-label="Post format" className="flex gap-1 rounded-full border border-brand-line bg-brand-black-light p-1">
+                            <div role="group" aria-label="Post format" className="flex gap-1 rounded-control border border-brand-line bg-brand-black-light p-1">
                                 {(["page", "md"] as const).map((option) => (
                                     <button
                                         key={option}
                                         type="button"
                                         onClick={() => setView(option)}
                                         aria-pressed={view === option}
-                                        className={`min-h-9 cursor-pointer rounded-full px-4 transition-colors ${view === option ? "bg-brand-accent text-brand-black" : "text-slate-300 hover:text-brand-paper"}`}
+                                        className={`min-h-9 cursor-pointer rounded-control px-4 transition-colors ${view === option ? "bg-brand-accent text-brand-black" : "text-slate-300 hover:text-brand-paper"}`}
                                     >
                                         {option === "md" ? "Markdown" : "Article"}
                                     </button>
@@ -78,7 +78,7 @@ export function PostView({ markdown, header, byline, contents, footer, children 
                             <button
                                 type="button"
                                 onClick={copy}
-                                className="min-h-11 cursor-pointer rounded-full border border-slate-600 px-4 text-slate-300 transition-colors hover:border-brand-paper hover:text-brand-paper"
+                                className="min-h-11 cursor-pointer rounded-control border border-slate-600 px-4 text-slate-300 transition-colors hover:border-slate-400 hover:text-brand-paper"
                             >
                                 {copied ? "✓ Copied" : "Copy as markdown"}
                             </button>

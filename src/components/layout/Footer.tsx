@@ -18,7 +18,7 @@ export function Footer() {
         <footer className="bg-brand-black">
             <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-16 pb-8 sm:px-6">
                 <div className="flex flex-wrap items-end justify-between gap-10">
-                    <div className="flex max-w-2xl flex-[1_1_26rem] flex-col gap-3.5">
+                    <div className="flex max-w-2xl flex-[1_1_26rem] flex-col gap-4">
                         <Logo className="block" markClassName="h-auto w-full" />
                         <p className="font-mono text-xs text-slate-400">Cape Town · South Africa &amp; United Kingdom</p>
                     </div>
