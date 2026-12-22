@@ -70,7 +70,7 @@ const reasons = [
 
 export default function ServicesPage() {
     return (
-        <main className="relative min-h-screen flex flex-col overflow-hidden pt-20">
+        <div className="relative min-h-screen flex flex-col overflow-hidden pt-20">
 
             <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 py-16 lg:py-24">
 
@@ -248,7 +248,7 @@ export default function ServicesPage() {
                     </div>
                 </motion.div>
 
-                {/* ── Why Sud0Ops ── */}
+                {/* ── Why Sud0ops ── */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -257,7 +257,7 @@ export default function ServicesPage() {
                     className="mb-8"
                 >
                     <TypewriterHeading
-                        text="Why Sud0Ops?"
+                        text="Why Sud0ops?"
                         className="text-3xl font-heading font-bold text-white sm:text-4xl mb-12 text-center"
                     />
                     <div className="panel rounded-md p-8 lg:p-10 max-w-2xl mx-auto border border-white/5">
@@ -291,6 +291,6 @@ export default function ServicesPage() {
                 </motion.div>
 
             </div>
-        </main>
+        </div>
     );
 }

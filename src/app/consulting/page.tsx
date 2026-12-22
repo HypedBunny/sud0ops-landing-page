@@ -58,7 +58,7 @@ const consultingServices = [
 
 export default function ConsultingPage() {
     return (
-        <main className="relative min-h-screen flex flex-col overflow-hidden pt-20">
+        <div className="relative min-h-screen flex flex-col overflow-hidden pt-20">
 
             <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 py-16 lg:py-24">
 
@@ -185,6 +185,6 @@ export default function ConsultingPage() {
                 </motion.div>
 
             </div>
-        </main>
+        </div>
     );
 }
