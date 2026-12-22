@@ -34,6 +34,7 @@ export default function ContactPage() {
     const [form, setForm] = useState(empty);
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     const [errorMsg, setErrorMsg] = useState("");
+    const [website, setWebsite] = useState("");
 
     const bind = (field: Field) => ({
         id: `contact-${field}`,
@@ -51,11 +52,12 @@ export default function ContactPage() {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(form),
+                body: JSON.stringify({ ...form, website }),
             });
 
             if (!res.ok) {
-                const data = await res.json();
+                // The server may answer with a plain-text or HTML error page, so don't assume JSON.
+                const data = await res.json().catch(() => ({}));
                 throw new Error(data.error || "Something went wrong.");
             }
 
@@ -111,8 +113,13 @@ export default function ContactPage() {
                                 </button>
                             </div>
                         ) : (
-                            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                            <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
                                 <h2 className="font-mono text-xs text-slate-600">new enquiry</h2>
+                                {/* Honeypot: hidden from people and screen readers. Bots that fill it are ignored by /api/contact. */}
+                                <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                                    <label htmlFor="contact-website">Website</label>
+                                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                                </div>
                                 <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-5">
                                     <div className="flex flex-col gap-2">
                                         <label htmlFor="contact-name" className={label}>Name <span aria-hidden="true" className="text-brand-accent-text">*</span></label>

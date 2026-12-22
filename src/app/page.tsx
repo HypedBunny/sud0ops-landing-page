@@ -132,7 +132,7 @@ export default function Home() {
                             Not a traditional path <span className="text-brand-accent">into tech.</span>
                         </h2>
                         <p className="text-lg leading-[1.7] text-slate-300">
-                            I came in through AWS re/Start, not a degree, and paid for the switch with bar shifts in Cape Town. For a year I held both jobs: engineering by day, behind the bar at night. It taught me discipline, and how to stay sharp when things move fast.
+                            I came in through AWS re/Start, not a degree, and paid for the switch with bar shifts in Cape Town. For about a year and a half I held both jobs: engineering by day, behind the bar at night. It taught me discipline, and how to stay sharp when things move fast.
                         </p>
                         <p className="text-lg leading-[1.7] text-slate-300">
                             I grew from AWS cloud developer to DevOps lead for the AWS Equity Equivalent Investment Programme. Today I’m a DevOps engineer at Rhino Africa, responsible for cloud governance, platform reliability and delivery standards.

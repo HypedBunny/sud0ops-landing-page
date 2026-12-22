@@ -25,8 +25,6 @@ Contact: alex@sud0ops.com
 ## Pages
 
 - [Home](https://sud0ops.com/): the four problems Sud0ops fixes (workflow automation, tool integration, AI assistants, operational dashboards), the discover, build, adopt, support loop, house rules and recent work.
-- [Services](https://sud0ops.com/services): service lines and the platforms Sud0ops works with.
-- [Consulting](https://sud0ops.com/consulting): three entry points: an investigative consultation, a fix for a known problem, or a SaaS review.
 - [Clients](https://sud0ops.com/clients): selected work for helperhub (technical consultancy and implementation), Bashies (Shopify store and SEO), Happy Shisha (custom social events platform) and ProVision Alliance (pro bono technical advice for a youth NPO).
 - [About the founder](https://sud0ops.com/about-founder): Alex-Jay's story, career, selected work, certifications and toolkit.
 - [Blog](https://sud0ops.com/blog.md): posts on automation, DevOps, cloud and AI, as a markdown index. Every post is available as markdown: send `Accept: text/markdown` to its URL, or add `.md` to it.

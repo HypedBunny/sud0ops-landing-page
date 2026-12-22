@@ -1,14 +1,60 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { clientConfirmationHtml, clientConfirmationText } from "@/lib/email-templates/client-confirmation";
 import { escapeHtml } from "@/lib/email-templates/escape-html";
+
+// Choices the form offers. Anything else in packageInterest is dropped.
+const PACKAGE_OPTIONS = new Set([
+    "Workflow automation",
+    "Tool integration",
+    "AI assistant or internal tool",
+    "Dashboards and reporting",
+    "Process audit and efficiency review",
+    "Investigative consultation",
+    "Issue investigation and resolution",
+    "Cloud tool consulting",
+    "Not sure yet, just want to talk",
+]);
+
+const ALLOWED_ORIGINS = new Set(["https://sud0ops.com", "https://www.sud0ops.com"]);
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Trimmed, single-line text no longer than max characters, or "" for anything that isn't a string.
+function field(value: unknown, max: number, multiline = false): string {
+    if (typeof value !== "string") return "";
+    const text = multiline ? value.trim() : value.replace(/[\r\n]+/g, " ").trim();
+    return text.length > max ? "" : text;
+}
 
 export async function POST(req: NextRequest) {
     try {
-        const { name, email, company, packageInterest, message } = await req.json();
+        // Only this site's own pages may post here (local development aside). Scripts can fake the header,
+        // but it stops other web pages from using the form.
+        const origin = req.headers.get("origin");
+        if (origin && !ALLOWED_ORIGINS.has(origin) && process.env.NODE_ENV === "production") {
+            return NextResponse.json({ error: "Not allowed." }, { status: 403 });
+        }
+
+        const body = await req.json().catch(() => null);
+        if (!body || typeof body !== "object") {
+            return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+        }
+
+        // Honeypot: a field people never see. Bots that fill every input get a quiet "success" and no email.
+        if (typeof body.website === "string" && body.website.trim() !== "") {
+            return NextResponse.json({ success: true });
+        }
+
+        const name = field(body.name, 100);
+        const email = field(body.email, 254);
+        const company = field(body.company, 150);
+        const packageInterest = PACKAGE_OPTIONS.has(body.packageInterest) ? (body.packageInterest as string) : "";
+        const message = field(body.message, 5000, true);
 
         if (!name || !email || !message) {
-            return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
+            return NextResponse.json({ error: "Please fill in your name, email and message (messages up to 5,000 characters)." }, { status: 400 });
+        }
+        if (!EMAIL_PATTERN.test(email)) {
+            return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
         }
 
         // Escaped copies for the HTML body; the plain-text body and subject use the raw values.
@@ -68,14 +114,9 @@ export async function POST(req: NextRequest) {
             `,
         });
 
-        // Send confirmation email to the client
-        await transporter.sendMail({
-            from: `"Sud0ops" <webmaster@sud0ops.com>`,
-            to: email,
-            subject: "We've received your enquiry | Sud0ops",
-            text: clientConfirmationText({ name, packageInterest }),
-            html: clientConfirmationHtml({ name, packageInterest }),
-        });
+        // No automatic confirmation email to the address typed in the form: anyone could use that to make
+        // sud0ops.com send mail to strangers. The page itself confirms the message was sent. The template is
+        // kept in lib/email-templates in case the form gets bot protection (such as Turnstile) later.
 
         return NextResponse.json({ success: true });
     } catch (err) {

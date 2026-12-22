@@ -46,12 +46,14 @@ export function TypewriterHeading({
 
     return (
         <h2 ref={ref} className={`${className} flex items-center justify-center`}>
-            <span>{displayedText}</span>
+            {/* The full heading, for search engines and screen readers. The typing effect below is hidden from them. */}
+            <span className="sr-only">{text}</span>
+            <span aria-hidden="true">{displayedText}</span>
             {isInView && (
-                <span className="text-brand-accent animate-[pulse_1s_ease-in-out_infinite] ml-1">_</span>
+                <span aria-hidden="true" className="text-brand-accent animate-[pulse_1s_ease-in-out_infinite] ml-1">_</span>
             )}
             {/* Invisible full text to reserve layout height/width */}
-            <span className="invisible h-0 w-0 absolute">{text}</span>
+            <span aria-hidden="true" className="invisible h-0 w-0 absolute">{text}</span>
         </h2>
     );
 }

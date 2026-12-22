@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { FOUNDER_PHOTO_URL, hasFounderPhoto } from "@/lib/founder";
 import { getPosts, postUrl } from "@/lib/blog";
 
-// Lists every live page, including the ones the home page does not link to.
-const pages = ["", "/about-founder", "/blog", "/services", "/consulting", "/clients"];
+// Lists every indexable page, including /clients, which the home page does not link to.
+// /services and /consulting are older pages kept live but unlinked and noindex, so they are left out.
+const pages = ["", "/about-founder", "/blog", "/clients"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
